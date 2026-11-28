@@ -1,6 +1,7 @@
 package dev.nelit.api.service.impl.lead;
 
 import dev.nelit.api.config.RabbitConfig;
+import dev.nelit.api.dto.lead.LeadNotification;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.AmqpException;
@@ -14,9 +15,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class LeadNotifierImpl {
-
-    public record LeadNotification(Long id, String name, String phone, String car, List<String> photoKeys) {
-    }
 
     private final RabbitTemplate rabbit;
 

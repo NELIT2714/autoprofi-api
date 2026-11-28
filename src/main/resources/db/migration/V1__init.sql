@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS leads
     name           VARCHAR(100) NOT NULL,
     phone          VARCHAR(20) NOT NULL,
     car            VARCHAR(200) NOT NULL,
+    message        VARCHAR(500) DEFAULT NULL,
     status         VARCHAR(20) NOT NULL DEFAULT 'NEW',
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
 

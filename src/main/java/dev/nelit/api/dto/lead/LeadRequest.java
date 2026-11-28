@@ -10,7 +10,7 @@ public record LeadRequest(
     @NotBlank @Size(max = 100) String name,
     @NotBlank @Size(max = 25) String phone,
     @NotBlank @Size(max = 200) String car,
-    @Size(max = 5, message = "PHOTOS_TOO_MANY") List<MultipartFile> photos,
+    @Size(max = 15, message = "PHOTOS_TOO_MANY") List<MultipartFile> photos,
     @Size(max = 500) String message,
     String website
 ) {

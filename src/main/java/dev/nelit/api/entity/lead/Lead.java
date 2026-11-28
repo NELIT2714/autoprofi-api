@@ -31,6 +31,9 @@ public class Lead {
     @Column(nullable = false, length = 200)
     private String car;
 
+    @Column(length = 500)
+    private String message;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private LeadStatus status = LeadStatus.NEW;
