@@ -10,15 +10,17 @@ public record LeadRequest(
     @NotBlank @Size(max = 100) String name,
     @NotBlank @Size(max = 25) String phone,
     @NotBlank @Size(max = 200) String car,
-    @Size(max = 15, message = "PHOTOS_TOO_MANY") List<MultipartFile> photos,
-    @Size(max = 500) String message,
+    @Size(max = 15) List<@Size(max = 64) String> photoKeys,
+    @Size(max = 1000) String message,
     String website
 ) {
     public boolean isBot() {
         return website != null && !website.isBlank();
     }
 
-    public List<MultipartFile> photoList() {
-        return photos == null ? List.of() : photos.stream().filter(f -> !f.isEmpty()).toList();
+    public List<String> tmpKeys() {
+        return photoKeys == null
+            ? List.of()
+            : photoKeys.stream().filter(k -> k != null && !k.isBlank()).toList();
     }
 }
