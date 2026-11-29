@@ -6,7 +6,7 @@ import dev.nelit.api.entity.lead.Lead;
 import dev.nelit.api.repository.lead.LeadRepository;
 import dev.nelit.api.service.PhotoService;
 import dev.nelit.api.service.LeadService;
-import dev.nelit.api.service.PhotoStaging;
+import dev.nelit.api.service.impl.photo.PhotoStagingImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -21,7 +21,7 @@ public class LeadServiceImpl implements LeadService {
     private final PhotoService photoService;
     private final TransactionTemplate transaction;
     private final LeadNotifierImpl notifier;
-    private final PhotoStaging photoStaging;
+    private final PhotoStagingImpl photoStaging;
 
     @Override
     public void create(LeadRequest request) {

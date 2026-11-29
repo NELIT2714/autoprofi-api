@@ -1,6 +1,8 @@
 package dev.nelit.api.controller;
 
+import dev.nelit.api.dto.photo.PresignedPhoto;
 import dev.nelit.api.service.PhotoStaging;
+import dev.nelit.api.service.impl.photo.PhotoStagingImpl;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
@@ -21,7 +23,7 @@ public class PhotoController {
     private final PhotoStaging staging;
 
     @PostMapping("/presign")
-    public List<PhotoStaging.PresignedPhoto> presign(@Valid @RequestBody PresignRequest request) {
+    public List<PresignedPhoto> presign(@Valid @RequestBody PresignRequest request) {
         return staging.presign(request.contentTypes());
     }
 

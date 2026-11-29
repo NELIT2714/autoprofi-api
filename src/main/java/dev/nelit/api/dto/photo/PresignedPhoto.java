@@ -1,4 +1,4 @@
 package dev.nelit.api.dto.photo;
 
-public class PresignedPhoto {
-}
+public record PresignedPhoto(String key, String url)
+{}

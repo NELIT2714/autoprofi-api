@@ -1,4 +1,4 @@
-package dev.nelit.api.service.impl;
+package dev.nelit.api.service.impl.photo;
 
 import dev.nelit.api.converter.ConvertedImage;
 import dev.nelit.api.converter.ImageConverter;
@@ -29,9 +29,7 @@ public class PhotoServiceImpl implements PhotoService {
     private final ImageConverter converter;
     private final PhotoStorage storage;
 
-    // инициализированное final-поле Lombok в конструктор не включает
-    private final ExecutorService executor =
-        Executors.newFixedThreadPool(Math.max(4, Runtime.getRuntime().availableProcessors()));
+    private final ExecutorService executor = Executors.newFixedThreadPool(Math.max(4, Runtime.getRuntime().availableProcessors()));
 
     @PreDestroy
     void shutdown() {
@@ -45,7 +43,6 @@ public class PhotoServiceImpl implements PhotoService {
             .toList();
 
         try {
-            // allOf завершается только когда закончились ВСЕ задачи
             CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).join();
         } catch (CompletionException e) {
             List<String> done = futures.stream()

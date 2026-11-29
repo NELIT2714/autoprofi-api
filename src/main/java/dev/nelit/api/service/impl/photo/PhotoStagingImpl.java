@@ -1,6 +1,8 @@
-package dev.nelit.api.service;
+package dev.nelit.api.service.impl.photo;
 
+import dev.nelit.api.dto.photo.PresignedPhoto;
 import dev.nelit.api.exception.photo.PhotoInvalidException;
+import dev.nelit.api.service.PhotoStaging;
 import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +28,7 @@ import java.util.regex.Pattern;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class PhotoStaging {
+public class PhotoStagingImpl implements PhotoStaging {
 
     private static final String TMP = "tmp/";
     private static final String FOLDER = "leads/";
@@ -51,6 +53,7 @@ public class PhotoStaging {
         executor.shutdown();
     }
 
+    @Override
     public List<PresignedPhoto> presign(List<String> contentTypes) {
         return contentTypes.stream().map(type -> {
             String key = TMP + UUID.randomUUID() + "." + EXT.get(type);
@@ -63,6 +66,7 @@ public class PhotoStaging {
         }).toList();
     }
 
+    @Override
     public List<String> commit(List<String> tmpKeys) {
         if (tmpKeys.isEmpty()) return List.of();
         if (tmpKeys.size() > MAX_PHOTOS
@@ -87,6 +91,7 @@ public class PhotoStaging {
         return futures.stream().map(CompletableFuture::join).toList();
     }
 
+    @Override
     public void delete(List<String> keys) {
         keys.forEach(key -> {
             try {
@@ -114,6 +119,4 @@ public class PhotoStaging {
             .destinationBucket(bucket).destinationKey(finalKey));
         return finalKey;
     }
-
-    public record PresignedPhoto(String key, String url) {}
 }
